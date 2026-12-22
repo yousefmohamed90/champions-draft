@@ -1,0 +1,6 @@
+{
+  "name": "درافت الأبطال",
+  "description": "لعبة درافت كرة قدم تفاعلية 1 ضد 1 أو ضد الذكاء الاصطناعي مع طاقات وتناغم الفريق وكروت تكتيكية ومحاكاة كاملة للمباراة أونلاين وأوفلاين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

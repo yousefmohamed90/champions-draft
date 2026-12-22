@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #eef4f0;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f4f8f5;
+    --border-hairline: #d2e0d6;
+    --ink-primary: #0f2418;
+    --ink-muted: #4b6355;
+    --accent-pitch: #15803d;
+    --accent-pitch-deep: #14532d;
+    --accent-gold: #d97706;
+    --accent-gold-deep: #b45309;
+    --accent-crimson: #dc2626;
+    --accent-sky: #0284c7;
+  }
+
+  html {
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    direction: rtl;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 85% 0%, rgba(22, 163, 74, 0.08), transparent 36%),
+      radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.07), transparent 32%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  button, a, input, select {
+    outline-color: #15803d;
+  }
+}
+
+.pitch-stripes {
+  background-color: #167a3e;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 24px,
+    rgba(0, 0, 0, 0.04) 24px,
+    rgba(0, 0, 0, 0.04) 48px
+  );
+}
+
+.pitch-stripes-h {
+  background-color: #15803d;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 0px,
+    rgba(255, 255, 255, 0.07) 26px,
+    rgba(0, 0, 0, 0.05) 26px,
+    rgba(0, 0, 0, 0.05) 52px
+  );
+}
+
+@keyframes cardDeal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pitchGoalFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.animate-card-deal {
+  animation: cardDeal 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-score-pop {
+  animation: scorePop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-goal-flash {
+  animation: pitchGoalFlash 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-deal,
+  .animate-score-pop,
+  .animate-goal-flash {
+    animation: none;
+  }
+}
+
+/* Custom crisp light scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e5eee8;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 128, 61, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 128, 61, 0.55);
+}
